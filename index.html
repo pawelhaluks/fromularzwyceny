@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="pl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formaularz wyceny - Projektowanie Wnętrz</title>
+
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            padding: 20px;
+            line-height: 1.6;
+            transition: background 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .kontener {
+            background: #ffffff;
+            border-radius: 16px;
+            border: 1px solid #eaeaea;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            width: 100%;
+            max-width: 600px;
+            padding: 30px;
+            align-self: flex-start;
+        }
+
+        .tytul-glowny {
+            text-align: center;
+            font-size: 24px;
+            font-weight: 800;
+            margin-bottom: 5px;
+            color: #1a1a1a;
+        }
+
+        .podtytul {
+            text-align: center;
+            margin: 0 0 25px 0;
+            font-size: 15px;
+            color: #64748b;
+        }
+
+        .tytul-sekcji {
+            font-size: 13px;
+            font-weight: 700;
+            color: #1a1a1a;
+            margin: 20px 0 12px 0;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .wybor-pakietu {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-bottom: 25px;
+        }
+
+        .przycisk-pakietu {
+            padding: 15px;
+            border: 2px solid #eee;
+            border-radius: 10px;
+            background: white;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-align: left;
+        }
+
+        .przycisk-pakietu b {
+            display: block;
+            font-size: 14px;
+            margin-bottom: 4px;
+        }
+
+        .przycisk-pakietu .cena {
+            font-size: 13px;
+            color: #2563eb;
+            font-weight: 700;
+        }
+
+        .przycisk-pakietu .opis {
+            font-size: 12px;
+            color: #888;
+            margin-top: 6px;
+        }
+
+        .przycisk-pakietu[data-pakiet="Basic"].aktywny {
+            border-color: #2563eb;
+            background: #eff6ff;
+        }
+
+        .przycisk-pakietu[data-pakiet="Standard"].aktywny {
+            border-color: #7c3aed;
+            background: #f5f3ff;
+        }
+
+        .przycisk-pakietu[data-pakiet="Premium"].aktywny {
+            border-color: #059669;
+            background: #ecfdf5;
+        }
+
+        .sekcja-uslug {
+            background: #f8fafc;
+            padding: 15px;
+            border-radius: 12px;
+            margin-bottom: 10px;
+        }
+
+        .element-uslugi {
+            display: flex;
+            align-items: center;
+            padding: 10px 0;
+            border-bottom: 1px solid #e2e8f0;
+            cursor: pointer;
+        }
+
+        .element-uslugi:last-child {
+            border-bottom: none;
+        }
+
+        .element-uslugi input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            margin-right: 12px;
+        }
+
+        .etykieta-uslugi {
+            flex: 1;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .cena-uslugi {
+            font-size: 13px;
+            color: #64748b;
+            font-weight: 600;
+        }
+
+        .pole-wlasne {
+            background: #f8fafc;
+            padding: 20px;
+            border-radius: 12px;
+            border: 1px solid #e2e8f0;
+        }
+
+        .pole-wlasne input,
+        .pole-wlasne textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 13px;
+            margin-bottom: 10px;
+            box-sizing: border-box;
+            font-family: inherit;
+        }
+
+        .przycisk-dodaj-wlasne {
+            width: 100%;
+            padding: 10px;
+            background: #1a1a1a;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 13px;
+        }
+
+        .element-dodany {
+            background: #fff9db;
+            border: 1px solid #fcd34d;
+            padding: 12px 15px;
+            border-radius: 8px;
+            margin-top: 10px;
+        }
+
+        .znacznik-dodany {
+            font-size: 9px;
+            background: #fcd34d;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: bold;
+            color: #856404;
+        }
+
+        .pole-podsumowania {
+            border-top: 2px dashed #e2e8f0;
+            padding-top: 20px;
+            margin-top: 20px;
+        }
+
+        .wiersz-podsumowania {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+
+        .wiersz-suma {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 15px;
+            padding: 15px;
+            background: #1a1a1a;
+            color: white;
+            border-radius: 8px;
+            font-weight: 800;
+            font-size: 18px;
+        }
+
+        .przycisk-generuj {
+            width: 100%;
+            padding: 14px;
+            background: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            margin-top: 20px;
+        }
+
+        #finalnaWycena {
+            display: none;
+            margin-top: 20px;
+            padding: 20px;
+            background: #f0fdf4;
+            border: 1px solid #bbf7d0;
+            border-radius: 12px;
+            font-size: 14px;
+        }
+
+        .przycisk-usun {
+            background: none;
+            border: none;
+            color: #ef4444;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="kontener">
+
+        <div class="tytul-glowny">Formularz wyceny - Projektowanie Wnętrz</div>
+        <div class="podtytul">Wycena usług aranżacji i wykończenia pomieszczeń</div>
+
+        <div class="tytul-sekcji">Pakiet Podstawowy</div>
+
+        <div class="wybor-pakietu">
+            <button class="przycisk-pakietu aktywny" data-pakiet="Basic" onclick="wybierzPakiet('Basic')">
+                <b>Basic - Konsultacja</b>
+                <div class="cena">3,500 zł netto</div>
+                <div class="opis">Wstępna konsultacja, wizja lokalna i koncepcja aranżacji</div>
+            </button>
+
+            <button class="przycisk-pakietu" data-pakiet="Standard" onclick="wybierzPakiet('Standard')">
+                <b>Standard - Projekt</b>
+                <div class="cena">8,500 zł netto</div>
+                <div class="opis">Pełny projekt wnętrza z wizualizacją 3D i listą materiałów</div>
+            </button>
+
+            <button class="przycisk-pakietu" data-pakiet="Premium" onclick="wybierzPakiet('Premium')">
+                <b>Premium - Full Service</b>
+                <div class="cena">15,000 zł netto</div>
+                <div class="opis">Projekt oraz nadzór wykonawczy do końca realizacji</div>
+            </button>
+        </div>
+
+        <div class="tytul-sekcji">Usługi Dodatkowe</div>
+        <div class="sekcja-uslug" id="listaUslug"></div>
+
+        <div class="tytul-sekcji">Inna Usługa</div>
+
+        <div class="pole-wlasne">
+            <input type="text" id="nazwaWlasna" placeholder="Nazwa usługi">
+            <textarea id="opisWlasny" rows="2" placeholder="Opis usługi"></textarea>
+
+            <button class="przycisk-dodaj-wlasne" onclick="dodajZadanieWlasne()">Dodaj</button>
+
+            <div id="listaZadanWlasnych"></div>
+        </div>
+
+        <div class="pole-podsumowania">
+            <div class="wiersz-podsumowania">
+                <span>Wybrany pakiet:</span>
+                <span id="sumaNazwaPakietu">-</span>
+            </div>
+
+            <div class="wiersz-podsumowania">
+                <span>Usługi dodatkowe:</span>
+                <span id="sumaKosztDodatkow">0.00 zł</span>
+            </div>
+
+            <div class="wiersz-suma">
+                <span>Suma netto:</span>
+                <span id="cenaCalkowita">0.00 zł</span>
+            </div>
+        </div>
+
+        <button class="przycisk-generuj" onclick="generujPodsumowanie()">Generuj podsumowanie</button>
+
+        <div id="finalnaWycena"></div>
+
+    </div>
+
+    <script>
+        let aktualnyPakiet = 'Basic';
+        let zadaniaWlasne = [];
+
+        const konfiguracja = {
+            pakiety: {
+                'Basic': { cena: 3500, tlo: 'radial-gradient(circle at top left, #dbeafe 0%, #ffffff 100%)' },
+                'Standard': { cena: 8500, tlo: 'radial-gradient(circle at top left, #ede9fe 0%, #ffffff 100%)' },
+                'Premium': { cena: 15000, tlo: 'radial-gradient(circle at top left, #d1fae5 0%, #ffffff 100%)' }
+            },
+            dodatki: [
+                { id: 'render', nazwa: 'Dodatkowe Renderingi 3D', cena: 1200 },
+                { id: 'szafy', nazwa: 'Projekt Szaf Zabudowanych', cena: 1800 },
+                { id: 'oswietlenie', nazwa: 'Projekt Oświetlenia', cena: 1500 },
+                { id: 'wizyta', nazwa: 'Dodatkowa Wizja Lokalna', cena: 400 },
+                { id: 'zmiana', nazwa: 'Zmiana Koncepcji', cena: 800 }
+            ]
+        };
+
+        function inicjalizacja() {
+            const lista = document.getElementById('listaUslug');
+
+            konfiguracja.dodatki.forEach(element => {
+                lista.innerHTML += `
+                    <label class="element-uslugi">
+                        <input type="checkbox" value="${element.id}" onchange="oblicz()">
+                        <span class="etykieta-uslugi">${element.nazwa}</span>
+                        <span class="cena-uslugi">+${element.cena} zł</span>
+                    </label>
+                `;
+            });
+
+            wybierzPakiet('Basic');
+        }
+
+        function wybierzPakiet(nazwa) {
+            aktualnyPakiet = nazwa;
+            document.body.style.background = konfiguracja.pakiety[nazwa].tlo;
+
+            document.querySelectorAll('.przycisk-pakietu').forEach(przycisk => {
+                przycisk.classList.toggle('aktywny', przycisk.getAttribute('data-pakiet') === nazwa);
+            });
+
+            oblicz();
+        }
+
+        function dodajZadanieWlasne() {
+            const nazwa = document.getElementById('nazwaWlasna').value.trim();
+            const opis = document.getElementById('opisWlasny').value.trim();
+
+            if (!nazwa) return;
+
+            zadaniaWlasne.push({ nazwa, opis });
+            renderujZadaniaWlasne();
+
+            document.getElementById('nazwaWlasna').value = '';
+            document.getElementById('opisWlasny').value = '';
+        }
+
+        function usunZadanieWlasne(indeks) {
+            zadaniaWlasne.splice(indeks, 1);
+            renderujZadaniaWlasne();
+        }
+
+        function renderujZadaniaWlasne() {
+            const lista = document.getElementById('listaZadanWlasnych');
+            lista.innerHTML = '';
+
+            zadaniaWlasne.forEach((zadanie, i) => {
+                lista.innerHTML += `
+                    <div class="element-dodany">
+                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                            <div>
+                                <b>${zadanie.nazwa}</b>
+                                <span class="znacznik-dodany">DO WYCENY</span>
+                            </div>
+                            <button class="przycisk-usun" onclick="usunZadanieWlasne(${i})">&times;</button>
+                        </div>
+                        ${zadanie.opis ? `<div style="font-size: 12px; color: #666; font-style: italic; margin-top: 5px;">${zadanie.opis}</div>` : ''}
+                    </div>
+                `;
+            });
+        }
+
+        function oblicz() {
+            const cenaBazowa = konfiguracja.pakiety[aktualnyPakiet].cena;
+            let cenaDodatkow = 0;
+
+            document.querySelectorAll('input[type="checkbox"]:checked').forEach(pole => {
+                cenaDodatkow += konfiguracja.dodatki.find(d => d.id === pole.value).cena;
+            });
+
+            const suma = cenaBazowa + cenaDodatkow;
+
+            document.getElementById('sumaNazwaPakietu').innerText = `${aktualnyPakiet} (${cenaBazowa} zł)`;
+            document.getElementById('sumaKosztDodatkow').innerText = `${cenaDodatkow.toFixed(2)} zł`;
+            document.getElementById('cenaCalkowita').innerText = `${suma.toFixed(2)} zł`;
+        }
+
+        function generujPodsumowanie() {
+            const sumaTekst = document.getElementById('cenaCalkowita').innerText;
+            const kontenerWyceny = document.getElementById('finalnaWycena');
+
+            let trescHtml = `<strong>Podsumowanie wyceny</strong><br>`;
+            trescHtml += `Pakiet: ${aktualnyPakiet}<br>`;
+
+            const wybraneDodatki = [];
+
+            document.querySelectorAll('input[type="checkbox"]:checked').forEach(pole => {
+                wybraneDodatki.push(konfiguracja.dodatki.find(d => d.id === pole.value).nazwa);
+            });
+
+            if (wybraneDodatki.length > 0)
+                trescHtml += `Dodatki: ${wybraneDodatki.join(', ')}<br>`;
+
+            if (zadaniaWlasne.length > 0) {
+                trescHtml += `<br><strong>Do wyceny indywidualnej:</strong><br>`;
+                trescHtml += zadaniaWlasne
+                    .map(z => `• ${z.nazwa} ${z.opis ? `<em>(${z.opis})</em>` : ''}`)
+                    .join('<br>');
+            }
+
+            trescHtml += `<br><strong>Łączna kwota netto: ${sumaTekst}</strong>`;
+
+            kontenerWyceny.innerHTML = trescHtml;
+            kontenerWyceny.style.display = 'block';
+            kontenerWyceny.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        inicjalizacja();
+    </script>
+
+</body>
+
+</html>
